@@ -22,3 +22,10 @@ uv run scripts/train.py \
     --devices 1 \
     --precision 32
 ```
+
+Get API key from: https://wandb.ai/authorize and set it up with:
+
+```bash
+export WANDB_API_KEY=<key>
+docker compose up
+```

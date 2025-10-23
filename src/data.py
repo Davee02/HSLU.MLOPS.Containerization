@@ -88,18 +88,18 @@ class GLUEDataModule(L.LightningDataModule):
     def train_dataloader(self):
         """Return the training dataloader."""
         return DataLoader(
-            self.dataset["train"], batch_size=self.train_batch_size, shuffle=True, num_workers=-1
+            self.dataset["train"], batch_size=self.train_batch_size, shuffle=True, num_workers=0
         )
 
     def val_dataloader(self):
         """Return the validation dataloader(s)."""
         if len(self.eval_splits) == 1:
             return DataLoader(
-                self.dataset["validation"], batch_size=self.eval_batch_size, num_workers=-1
+                self.dataset["validation"], batch_size=self.eval_batch_size, num_workers=0
             )
         elif len(self.eval_splits) > 1:
             return [
-                DataLoader(self.dataset[x], batch_size=self.eval_batch_size, num_workers=-1)
+                DataLoader(self.dataset[x], batch_size=self.eval_batch_size, num_workers=0)
                 for x in self.eval_splits
             ]
 

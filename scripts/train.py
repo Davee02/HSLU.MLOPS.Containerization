@@ -193,6 +193,8 @@ def main():
 
     # Initialize logger
     if not args.no_wandb:
+        wandb.login(verify=True)
+
         print(f"Initializing Wandb logger: {args.wandb_project}/{args.experiment_name}")
         logger = WandbLogger(
             project=args.wandb_project,

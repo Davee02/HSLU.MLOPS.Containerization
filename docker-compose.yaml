@@ -1,0 +1,5 @@
+services:
+  training:
+    image: dahoch/mlops-project2-glue-transformer:latest
+    environment:
+      - WANDB_API_KEY=${WANDB_API_KEY}

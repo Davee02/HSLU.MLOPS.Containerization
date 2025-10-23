@@ -1,0 +1,7 @@
+services:
+  training:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - WANDB_API_KEY=${WANDB_API_KEY}
