@@ -12,3 +12,4 @@ wheels/
 # Experiment tracking
 wandb/
 lightning_logs/
+checkpoints/
