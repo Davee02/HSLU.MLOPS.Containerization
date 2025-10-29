@@ -3,3 +3,4 @@ services:
     image: dahoch/mlops-project2-glue-transformer:latest
     environment:
       - WANDB_API_KEY=${WANDB_API_KEY}
+      - WANDB_EXPERIMENT_NAME=docker-best-configuration

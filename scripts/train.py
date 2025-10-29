@@ -120,12 +120,17 @@ def parse_args():
         default=None,
         help="Wandb entity (username or team name)",
     )
+
     parser.add_argument(
-        "--experiment_name",
+        "--wandb_experiment_name",
         type=str,
-        default=None,
         help="Name for this experiment run",
     )
+
+    wandb_experiment_name = os.environ.get("WANDB_EXPERIMENT_NAME", None)
+    if wandb_experiment_name is not None:
+        print(f"Using Wandb experiment name from environment: {wandb_experiment_name}")
+
     parser.add_argument(
         "--no_wandb",
         action="store_true",
@@ -160,7 +165,13 @@ def parse_args():
         help="Training precision",
     )
 
-    return parser.parse_args()
+    args = parser.parse_args()
+    args.wandb_experiment_name = (
+        wandb_experiment_name
+        if wandb_experiment_name is not None
+        else args.wandb_experiment_name
+    )
+    return args
 
 
 def main():
@@ -185,8 +196,8 @@ def main():
     dm.setup("fit")
 
     # Generate experiment name if not provided
-    if args.experiment_name is None:
-        args.experiment_name = (
+    if args.wandb_experiment_name is None:
+        args.wandb_experiment_name = (
             f"{task_name}-lr_{args.learning_rate:.2e}-"
             f"weight_decay_{args.weight_decay}-warmup_steps_{args.warmup_steps}-accumulate_grad_batches_{args.accumulate_grad_batches}-adam_beta_1_{args.adam_beta_1}-adam_beta_2_{args.adam_beta_2}-adam_epsilon_{args.adam_epsilon}-seed_{args.seed}"
         )
@@ -195,11 +206,11 @@ def main():
     if not args.no_wandb:
         wandb.login(verify=True)
 
-        print(f"Initializing Wandb logger: {args.wandb_project}/{args.experiment_name}")
+        print(f"Initializing Wandb logger: {args.wandb_project}/{args.wandb_experiment_name}")
         logger = WandbLogger(
             project=args.wandb_project,
             entity=args.wandb_entity,
-            name=args.experiment_name,
+            name=args.wandb_experiment_name,
             save_dir=str(checkpoint_dir),
         )
     else:
@@ -224,7 +235,7 @@ def main():
 
     callbacks = [
         ModelCheckpoint(
-            dirpath=checkpoint_dir / args.experiment_name,
+            dirpath=checkpoint_dir / args.wandb_experiment_name,
             filename="best-{epoch:02d}-{val_loss:.4f}",
             monitor="val_loss",
             mode="min",

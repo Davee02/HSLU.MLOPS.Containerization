@@ -17,8 +17,9 @@ uv run "$SCRIPT_DIR/train.py" \
     --max_seq_length 128 \
     --accumulate_grad_batches 1 \
     --checkpoint_dir checkpoints/ \
-    --wandb_project project2-task1-getting-it-to-run \
+    --wandb_project project2-containerization \
     --wandb_entity dhodel-hslu-mlops-hs25 \
+    --wandb_experiment_name local-machine-best-configuration \
     --seed 42 \
     --accelerator auto \
     --devices 1 \

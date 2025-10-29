@@ -1,7 +1,6 @@
 services:
   training:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: dahoch/mlops-project2-glue-transformer:latest
     environment:
       - WANDB_API_KEY=${WANDB_API_KEY}
+      - WANDB_EXPERIMENT_NAME=local-docker-best-configuration
