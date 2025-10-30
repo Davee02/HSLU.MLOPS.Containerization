@@ -22,5 +22,4 @@ uv run "$SCRIPT_DIR/train.py" \
     --wandb_experiment_name local-machine-best-configuration \
     --seed 42 \
     --accelerator auto \
-    --devices 1 \
-    --precision 32
+    --devices 1

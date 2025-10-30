@@ -10,7 +10,7 @@ sys.path.insert(0, str(src_dir))
 
 import lightning as L
 import wandb
-from lightning.pytorch.callbacks import ModelCheckpoint, EarlyStopping
+from lightning.pytorch.callbacks import ModelCheckpoint
 from lightning.pytorch.loggers import WandbLogger
 
 from data import GLUEDataModule
@@ -103,6 +103,16 @@ def parse_args():
 
     # Checkpoint and logging arguments
     parser.add_argument(
+        "--skip_checkpoints",
+        action="store_true",
+        help="Skip saving checkpoints",
+    )
+
+    skip_checkpoints_env = os.environ.get("SKIP_CHECKPOINTS", None)
+    if skip_checkpoints_env is not None:
+        print(f"Using skip_checkpoints from environment: {skip_checkpoints_env}")
+
+    parser.add_argument(
         "--checkpoint_dir",
         type=str,
         default="checkpoints",
@@ -157,20 +167,20 @@ def parse_args():
         default=1,
         help="Number of devices to use",
     )
-    parser.add_argument(
-        "--precision",
-        type=str,
-        default="32",
-        choices=["32", "16", "bf16"],
-        help="Training precision",
-    )
 
     args = parser.parse_args()
+
     args.wandb_experiment_name = (
         wandb_experiment_name
         if wandb_experiment_name is not None
         else args.wandb_experiment_name
     )
+    args.skip_checkpoints = (
+        skip_checkpoints_env.lower() == "true"
+        if skip_checkpoints_env is not None
+        else args.skip_checkpoints
+    )
+
     return args
 
 
@@ -244,13 +254,16 @@ def main():
         )
     ]
 
+    if args.skip_checkpoints:
+        print("Skipping model checkpointing as per user request")
+        callbacks = []
+
     # Initialize trainer
     print(f"Training for {args.epochs} epochs on {args.accelerator}")
     trainer = L.Trainer(
         max_epochs=args.epochs,
         accelerator=args.accelerator,
         devices=args.devices,
-        precision=args.precision,
         logger=logger,
         callbacks=callbacks,
         accumulate_grad_batches=args.accumulate_grad_batches,
@@ -263,8 +276,6 @@ def main():
 
     print("\n" + "=" * 50)
     print("Training completed!")
-    print(f"Best model checkpoint: {callbacks[0].best_model_path}")
-    print(f"Best validation loss: {callbacks[0].best_model_score:.4f}")
     print("=" * 50)
 
     if not args.no_wandb:

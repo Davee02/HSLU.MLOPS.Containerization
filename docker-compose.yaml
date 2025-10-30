@@ -4,3 +4,4 @@ services:
     environment:
       - WANDB_API_KEY=${WANDB_API_KEY}
       - WANDB_EXPERIMENT_NAME=docker-best-configuration
+      - SKIP_CHECKPOINTS=true

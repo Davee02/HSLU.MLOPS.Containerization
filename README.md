@@ -12,5 +12,5 @@ Build docker image:
 ```bash
 docker build -t dahoch/mlops-project2-glue-transformer .
 docker image push dahoch/mlops-project2-glue-transformer
-docker image push dahoch/mlops-project2-glue-transformer
+docker image pull dahoch/mlops-project2-glue-transformer
 ```
