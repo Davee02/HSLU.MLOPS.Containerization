@@ -19,4 +19,4 @@ ENV PATH="/app/.venv/bin:$PATH"
 
 ENTRYPOINT []
 
-CMD ["bash", "scripts/train-best-configuration.sh"]
+CMD ["bash", "scripts/train-best-configuration-docker.sh"]
