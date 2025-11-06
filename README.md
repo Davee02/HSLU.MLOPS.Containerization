@@ -31,13 +31,20 @@ Then you can choose between two options to run the project locally: using Docker
 
 1. Make sure you have Docker installed on your machine. Refer to [Docker's official installation guide](https://docs.docker.com/engine/install/) if you haven't installed it yet.
 
-2. (If you don't want to use experiment tracking with Weights & Biases, you can skip this step) Navigate to <https://wandb.ai/authorize> to get your W&B API key. Set it as an environment variable:
+2. (If you don't want to use experiment tracking with Weights & Biases, you can skip this step) Navigate to <https://wandb.ai/authorize> to get your W&B API key. Set it as an environment variable in your current terminal session:
 
 ```bash
+# If using bash:
 export WANDB_API_KEY=<your_api_key>
+
+# If using powershell:
+$env:WANDB_API_KEY="<your_api_key>"
+
+# If using cmd:
+set WANDB_API_KEY=<your_api_key>
 ```
 
-3. Adjust the W&B configuration in the `scripts/train-best-configuration-docker` script if necessary (project, entity and experiment name). If you want to disable W&B logging, you can add the `--no_wandb` flag to the script.
+3. Adjust the W&B configuration in the `scripts/train-best-configuration-docker` script if necessary (project, entity and experiment name). If you want to disable W&B logging entirely, you can add the `--no_wandb` flag to the script.
 
 4. Build the Docker image using Docker Compose:
 
@@ -45,7 +52,7 @@ export WANDB_API_KEY=<your_api_key>
 docker compose build
 ```
 
-5. Start  the Docker image using Docker Compose:
+5. Start the Docker image using Docker Compose:
 
 ```bash
 docker compose up
@@ -64,9 +71,10 @@ For the default configuration, you can expect the training to take around 20 min
 2. Install the required dependencies:
 
 ```bash
-# if you want CUDA support in your training
+# if you want CUDA support in your training:
 uv sync --extra cu128
-# if you want CPU-only training
+
+# if you want CPU-only training:
 uv sync --extra cpu
 ```
 
@@ -82,7 +90,7 @@ You've now successfully set up the project locally.
 You can now make changes to the codebase and run the training script directly using Python:
 
 ```bash
-python train.py # ... your arguments here
+python scripts/train.py # ... your arguments here
 ```
 
 Or you can run the provided training script with the best-known configuration:
@@ -94,7 +102,7 @@ bash scripts/train-best-configuration.sh
 This training script is configured to use Weights & Biases for experiment tracking by default.
 If you don't want to use W&B, you can disable it by adding the `--no_wandb` flag to the script.
 
-As long as you didn't disable checkpoint saving in the script (using `--skip_checkpoints`), the trained model checkpoints will be saved in the `checkpoints/` directory.
+As long as you didn't disable checkpoint saving in the script (using `--skip_checkpoints`), the trained model checkpoints will be saved in the `checkpoints/wandb/` directory.
 
 ## Available Parameters
 
